@@ -11,7 +11,7 @@ type SectionId = "home" | "services" | "about" | "contact";
 
 const HEADER_LINKS: Array<{ label: string; href: string; sectionId: SectionId }> = [
   { label: "Home", href: "/#home", sectionId: "home" },
-  { label: "Our Services", href: "/#services", sectionId: "services" },
+  { label: "Services", href: "/#services", sectionId: "services" },
   { label: "About", href: "/#about", sectionId: "about" },
 ];
 
@@ -27,7 +27,7 @@ export function Header() {
     setMenuOpen(false);
   }, [pathname]);
 
-  // Keep header frosted on scroll & track active section on homepage
+  // Track scroll depth & live active section on homepage
   useEffect(() => {
     const onScroll = () => {
       const y = window.scrollY;
@@ -35,7 +35,6 @@ export function Header() {
 
       if (pathname !== "/") return;
 
-      // Near bottom of page -> highlight contact
       const docHeight = document.documentElement.scrollHeight;
       if (window.innerHeight + y >= docHeight - 120) {
         setActiveSection("contact");
@@ -58,7 +57,6 @@ export function Header() {
     return () => window.removeEventListener("scroll", onScroll);
   }, [pathname]);
 
-  // Close mobile menu on Escape
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === "Escape") setMenuOpen(false);
@@ -67,7 +65,6 @@ export function Header() {
     return () => window.removeEventListener("keydown", onKeyDown);
   }, []);
 
-  // Scroll accurately to section when already on homepage
   const handleNavClick = (
     e: React.MouseEvent<HTMLAnchorElement>,
     sectionId: SectionId
@@ -75,7 +72,7 @@ export function Header() {
     setMenuOpen(false);
 
     if (pathname !== "/") {
-      return; // let Next.js Link navigate to /#section
+      return;
     }
 
     e.preventDefault();
@@ -95,137 +92,137 @@ export function Header() {
   };
 
   return (
-    <header
-      className={`sticky top-0 z-40 transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
-        scrolled || menuOpen
-          ? "border-b border-black/8 bg-white/92 py-2.5 shadow-[0_6px_24px_-18px_rgba(11,77,184,0.22)] backdrop-blur-md"
-          : "bg-transparent py-3 sm:py-3.5"
-      }`}
-    >
-      <div className="mx-auto flex max-w-[1320px] items-center justify-between px-5 sm:px-10">
-        {/* Left: Company Logo */}
-        <Link
-          href="/"
-          onClick={(e) => handleNavClick(e, "home")}
-          aria-label={`${SITE_CONFIG.companyName} Home`}
-          className="group inline-flex shrink-0 items-center focus-visible:outline-[#0B4DB8]"
+    <header className="pointer-events-none sticky top-0 z-40 px-4 pt-3 sm:px-6 sm:pt-4">
+      <div className="pointer-events-auto mx-auto max-w-[960px]">
+        {/* Floating Glass Pill Bar */}
+        <div
+          className={`flex items-center justify-between gap-4 rounded-full border py-2 pr-2.5 pl-4 transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] sm:py-2 sm:pr-2.5 sm:pl-5 ${
+            scrolled || menuOpen
+              ? "border-black/10 bg-white/90 shadow-[0_12px_36px_-14px_rgba(11,77,184,0.22)] backdrop-blur-xl"
+              : "border-black/8 bg-white/78 shadow-[0_8px_28px_-14px_rgba(10,15,28,0.14)] backdrop-blur-lg"
+          }`}
         >
-          <span className="relative block h-11 w-[58px] shrink-0 transition-transform duration-200 group-hover:scale-[1.03] sm:h-12 sm:w-[64px]">
-            <Image
-              src="/images/logo/frontlly-header-logo.png"
-              alt="Frontlly Infotech"
-              fill
-              sizes="64px"
-              className="object-contain object-left"
-              priority
-            />
-          </span>
-        </Link>
-
-        {/* Center: Clean navigation with live active underline */}
-        <nav
-          aria-label="Primary Navigation"
-          className="hidden items-center gap-10 md:flex"
-        >
-          {HEADER_LINKS.map((item) => {
-            const isActive =
-              pathname === "/" && activeSection === item.sectionId;
-            return (
-              <Link
-                key={item.sectionId}
-                href={item.href}
-                onClick={(e) => handleNavClick(e, item.sectionId)}
-                className={`relative py-1 text-[14px] tracking-tight transition-colors ${
-                  isActive
-                    ? "font-semibold text-[#0B4DB8]"
-                    : "font-medium text-[#262626] hover:text-[#0B4DB8]"
-                }`}
-              >
-                {item.label}
-                <span
-                  aria-hidden="true"
-                  className={`absolute inset-x-0 -bottom-0.5 h-[2px] rounded-full bg-[#0B4DB8] transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
-                    isActive ? "scale-x-100 opacity-100" : "scale-x-0 opacity-0"
-                  }`}
-                />
-              </Link>
-            );
-          })}
-        </nav>
-
-        {/* Right: Contact Pill & Mobile Toggle */}
-        <div className="flex items-center gap-3">
+          {/* Left: Logo + crisp wordmark */}
           <Link
-            href="/#contact"
-            onClick={(e) => handleNavClick(e, "contact")}
-            className={`hidden rounded-full px-7 py-2 text-[13px] font-semibold transition-all sm:inline-flex ${
-              pathname === "/" && activeSection === "contact"
-                ? "bg-[#093D94] text-white shadow-[0_8px_20px_-8px_rgba(11,77,184,0.75)] ring-2 ring-[#0B4DB8]/25"
-                : "bg-[#0B4DB8] text-white hover:bg-[#093D94]"
-            }`}
+            href="/"
+            onClick={(e) => handleNavClick(e, "home")}
+            aria-label={`${SITE_CONFIG.companyName} Home`}
+            className="group inline-flex shrink-0 items-center gap-2 focus-visible:outline-[#0B4DB8]"
           >
-            Contact
+            <span className="relative block h-8 w-[40px] shrink-0 transition-transform duration-200 group-hover:scale-[1.04]">
+              <Image
+                src="/images/logo/frontlly-header-logo.png"
+                alt="Frontlly Infotech"
+                fill
+                sizes="40px"
+                className="object-contain object-left"
+                priority
+              />
+            </span>
+            <span className="font-[family-name:var(--font-plus-jakarta)] text-[15px] font-bold tracking-[-0.02em] text-[#0A0A0A]">
+              Frontlly
+            </span>
           </Link>
 
-          <button
-            type="button"
-            onClick={() => setMenuOpen((prev) => !prev)}
-            aria-expanded={menuOpen}
-            aria-controls="mobile-navigation"
-            aria-label={menuOpen ? "Close navigation menu" : "Open navigation menu"}
-            className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-[#0B4DB8]/20 bg-white/95 text-[#0A0A0A] shadow-xs transition-colors hover:border-[#0B4DB8] hover:text-[#0B4DB8] md:hidden"
+          {/* Center: Short clean links with active pill */}
+          <nav
+            aria-label="Primary Navigation"
+            className="hidden items-center gap-1 md:flex"
           >
-            {menuOpen ? (
-              <X className="h-5 w-5" aria-hidden="true" />
-            ) : (
-              <Menu className="h-5 w-5" aria-hidden="true" />
-            )}
-          </button>
-        </div>
-      </div>
-
-      {/* Mobile Menu */}
-      {menuOpen && (
-        <nav
-          id="mobile-navigation"
-          aria-label="Mobile Navigation"
-          className="mt-2.5 border-t border-black/8 bg-white/98 px-5 py-4 shadow-[0_18px_40px_-20px_rgba(11,77,184,0.22)] backdrop-blur-md md:hidden"
-        >
-          <ul className="flex flex-col gap-1">
             {HEADER_LINKS.map((item) => {
               const isActive =
                 pathname === "/" && activeSection === item.sectionId;
               return (
-                <li key={item.sectionId}>
-                  <Link
-                    href={item.href}
-                    onClick={(e) => handleNavClick(e, item.sectionId)}
-                    className={`flex items-center justify-between rounded-xl px-3.5 py-2.5 text-[16px] transition-colors ${
-                      isActive
-                        ? "bg-[#0B4DB8]/8 font-semibold text-[#0B4DB8]"
-                        : "font-medium text-[#0A0A0A] hover:bg-[#0B4DB8]/6 hover:text-[#0B4DB8]"
-                    }`}
-                  >
-                    <span>{item.label}</span>
-                    {isActive && (
-                      <span className="h-1.5 w-1.5 rounded-full bg-[#0B4DB8]" />
-                    )}
-                  </Link>
-                </li>
+                <Link
+                  key={item.sectionId}
+                  href={item.href}
+                  onClick={(e) => handleNavClick(e, item.sectionId)}
+                  className={`rounded-full px-4 py-1.5 text-[13.5px] tracking-tight transition-all duration-200 ${
+                    isActive
+                      ? "bg-[#0B4DB8]/10 font-semibold text-[#0B4DB8]"
+                      : "font-medium text-[#334155] hover:bg-black/4 hover:text-[#0A0A0A]"
+                  }`}
+                >
+                  {item.label}
+                </Link>
               );
             })}
-          </ul>
-          <div className="mt-3.5 border-t border-black/8 pt-3.5">
+          </nav>
+
+          {/* Right: Single primary CTA + mobile menu toggle */}
+          <div className="flex items-center gap-2">
             <Link
               href="/#contact"
               onClick={(e) => handleNavClick(e, "contact")}
-              className="inline-flex w-full items-center justify-center rounded-full bg-[#0B4DB8] px-6 py-3 text-sm font-semibold text-white shadow-[0_8px_20px_-8px_rgba(11,77,184,0.65)] transition-all hover:bg-[#093D94]"
+              className={`hidden rounded-full px-5 py-2 text-[13px] font-semibold text-white transition-all sm:inline-flex ${
+                pathname === "/" && activeSection === "contact"
+                  ? "bg-[#093D94] shadow-[0_6px_18px_-6px_rgba(11,77,184,0.8)]"
+                  : "bg-[#0B4DB8] hover:bg-[#093D94]"
+              }`}
             >
               Contact
             </Link>
+
+            <button
+              type="button"
+              onClick={() => setMenuOpen((prev) => !prev)}
+              aria-expanded={menuOpen}
+              aria-controls="mobile-navigation"
+              aria-label={menuOpen ? "Close navigation menu" : "Open navigation menu"}
+              className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-black/10 bg-white text-[#0A0A0A] transition-colors hover:border-[#0B4DB8] hover:text-[#0B4DB8] md:hidden"
+            >
+              {menuOpen ? (
+                <X className="h-4.5 w-4.5" aria-hidden="true" />
+              ) : (
+                <Menu className="h-4.5 w-4.5" aria-hidden="true" />
+              )}
+            </button>
           </div>
-        </nav>
-      )}
+        </div>
+
+        {/* Mobile Floating Glass Dropdown */}
+        {menuOpen && (
+          <nav
+            id="mobile-navigation"
+            aria-label="Mobile Navigation"
+            className="mt-2 rounded-[24px] border border-black/10 bg-white/95 p-3 shadow-[0_20px_48px_-18px_rgba(11,77,184,0.25)] backdrop-blur-xl md:hidden"
+          >
+            <ul className="flex flex-col gap-1">
+              {HEADER_LINKS.map((item) => {
+                const isActive =
+                  pathname === "/" && activeSection === item.sectionId;
+                return (
+                  <li key={item.sectionId}>
+                    <Link
+                      href={item.href}
+                      onClick={(e) => handleNavClick(e, item.sectionId)}
+                      className={`flex items-center justify-between rounded-2xl px-4 py-2.5 text-[15px] transition-colors ${
+                        isActive
+                          ? "bg-[#0B4DB8]/10 font-semibold text-[#0B4DB8]"
+                          : "font-medium text-[#0A0A0A] hover:bg-black/4 hover:text-[#0B4DB8]"
+                      }`}
+                    >
+                      <span>{item.label}</span>
+                      {isActive && (
+                        <span className="h-1.5 w-1.5 rounded-full bg-[#0B4DB8]" />
+                      )}
+                    </Link>
+                  </li>
+                );
+              })}
+            </ul>
+            <div className="mt-2.5 border-t border-black/8 pt-2.5">
+              <Link
+                href="/#contact"
+                onClick={(e) => handleNavClick(e, "contact")}
+                className="inline-flex w-full items-center justify-center rounded-full bg-[#0B4DB8] px-6 py-2.5 text-sm font-semibold text-white transition-all hover:bg-[#093D94]"
+              >
+                Contact
+              </Link>
+            </div>
+          </nav>
+        )}
+      </div>
     </header>
   );
 }
