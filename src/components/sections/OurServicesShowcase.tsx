@@ -261,6 +261,37 @@ export function OurServicesShowcase() {
   const [tilt, setTilt] = useState({ x: 0, y: 0 });
   const [isHovered, setIsHovered] = useState(false);
 
+  // Mobile touch-swipe state
+  const touchStartX = useRef<number | null>(null);
+  const [dragOffset, setDragOffset] = useState(0);
+  const [isDragging, setIsDragging] = useState(false);
+
+  const handleTouchStart = (e: React.TouchEvent<HTMLDivElement>) => {
+    setIsHovered(true);
+    setIsDragging(true);
+    touchStartX.current = e.touches[0].clientX;
+    setDragOffset(0);
+  };
+
+  const handleTouchMove = (e: React.TouchEvent<HTMLDivElement>) => {
+    if (touchStartX.current === null) return;
+    const dx = e.touches[0].clientX - touchStartX.current;
+    setDragOffset(dx);
+  };
+
+  const handleTouchEnd = () => {
+    const threshold = 45;
+    if (dragOffset < -threshold) {
+      setActiveIndex((prev) => (prev + 1) % SERVICES.length);
+    } else if (dragOffset > threshold) {
+      setActiveIndex((prev) => (prev - 1 + SERVICES.length) % SERVICES.length);
+    }
+    touchStartX.current = null;
+    setDragOffset(0);
+    setIsDragging(false);
+    setIsHovered(false);
+  };
+
   useEffect(() => {
     const node = sectionRef.current;
     if (!node) return;
@@ -406,13 +437,32 @@ export function OurServicesShowcase() {
               inView ? "translate-y-0 opacity-100" : "translate-y-10 opacity-0"
             }`}
           >
-            {/* Mobile-only dedicated clean service card */}
-            <div
-              className="sm:hidden"
-              onTouchStart={() => setIsHovered(true)}
-              onTouchEnd={() => setIsHovered(false)}
-            >
-              <MobileServiceCard service={SERVICES[activeIndex]} />
+            {/* Mobile-only swipeable service card carousel */}
+            <div className="sm:hidden">
+              <div
+                className="overflow-hidden touch-pan-y"
+                onTouchStart={handleTouchStart}
+                onTouchMove={handleTouchMove}
+                onTouchEnd={handleTouchEnd}
+                onTouchCancel={handleTouchEnd}
+              >
+                <div
+                  className={`flex ${
+                    isDragging
+                      ? ""
+                      : "transition-transform duration-400 ease-[cubic-bezier(0.22,1,0.36,1)]"
+                  }`}
+                  style={{
+                    transform: `translate3d(calc(-${activeIndex * 100}% + ${dragOffset}px), 0, 0)`,
+                  }}
+                >
+                  {SERVICES.map((svc) => (
+                    <div key={svc.id} className="w-full shrink-0 px-0.5">
+                      <MobileServiceCard service={svc} />
+                    </div>
+                  ))}
+                </div>
+              </div>
               <div className="mt-4 flex items-center justify-center gap-2">
                 {SERVICES.map((svc, idx) => (
                   <button
