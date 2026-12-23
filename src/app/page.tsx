@@ -18,20 +18,20 @@ export default function HomePage() {
   return (
     <div className="relative text-[#0A0A0A]">
       {/* 1. HOME / HERO */}
-      <section id="home" className="relative min-h-[calc(100svh-72px)] scroll-mt-20 overflow-hidden bg-transparent">
+      <section id="home" className="relative min-h-[calc(100svh-68px)] scroll-mt-20 overflow-hidden bg-transparent">
         <HeroTower />
 
-        <div className="relative z-10 mx-auto flex min-h-[calc(100svh-68px)] max-w-[1320px] flex-col justify-center px-5 py-8 sm:px-10 sm:py-12">
-          <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-12">
+        <div className="relative z-10 mx-auto flex min-h-[calc(100svh-68px)] max-w-[1320px] flex-col justify-center px-5 pt-6 pb-10 sm:px-10 sm:py-12">
+          <div className="grid items-center gap-8 sm:gap-10 lg:grid-cols-12 lg:gap-12">
             {/* Left Giant Headline + Coral Accent + Action Row */}
             <div className="lg:col-span-7">
               <SwissReveal>
-                <span className="mb-4 inline-flex items-center gap-2 text-[11px] font-bold tracking-[0.2em] text-[#0B4DB8] uppercase">
+                <span className="mb-3 inline-flex items-center gap-2 text-[10.5px] font-bold tracking-[0.2em] text-[#0B4DB8] uppercase sm:mb-4 sm:text-[11px]">
                   <span className="h-1.5 w-1.5 rounded-full bg-[#E63946]" />
                   Software Engineering Studio
                 </span>
 
-                <h1 className="font-[family-name:var(--font-plus-jakarta)] text-[46px] leading-[0.98] tracking-[-0.035em] sm:text-[74px] lg:text-[92px]">
+                <h1 className="font-[family-name:var(--font-plus-jakarta)] text-[48px] leading-[0.98] tracking-[-0.035em] sm:text-[74px] lg:text-[92px]">
                   <span className="inline-flex items-baseline font-bold text-[#0A0A0A]">
                     <span className="sr-only">F</span>
                     <span className="relative -mr-[0.12em] inline-block h-[0.96em] w-[1.22em] shrink-0 translate-y-[0.06em] align-baseline">
@@ -63,22 +63,22 @@ export default function HomePage() {
                   custom software designed around real business workflows.
                 </p>
 
-                <div className="mt-7 flex flex-wrap items-center gap-3">
+                <div className="mt-6 grid grid-cols-2 gap-2.5 sm:mt-7 sm:flex sm:flex-wrap sm:items-center sm:gap-3">
                   <Link
                     href="/#contact"
-                    className="inline-flex items-center gap-2 rounded-full bg-[#0B4DB8] px-7 py-3 text-[13.5px] font-semibold text-white shadow-[0_12px_26px_-10px_rgba(11,77,184,0.65)] transition-all hover:bg-[#093D94]"
+                    className="inline-flex items-center justify-center gap-2 rounded-full bg-[#0B4DB8] px-4 py-3.5 text-[13px] font-semibold text-white shadow-[0_12px_26px_-10px_rgba(11,77,184,0.65)] transition-all hover:bg-[#093D94] sm:px-7 sm:py-3 sm:text-[13.5px]"
                   >
                     Start a Project
                   </Link>
                   <Link
                     href="/#services"
-                    className="inline-flex items-center gap-2 rounded-full border border-[#0B4DB8]/25 bg-white/80 px-6 py-3 text-[13.5px] font-semibold text-[#0A0A0A] backdrop-blur-sm transition-all hover:border-[#0B4DB8] hover:bg-[#F0F5FF] hover:text-[#0B4DB8]"
+                    className="inline-flex items-center justify-center gap-2 rounded-full border border-[#0B4DB8]/25 bg-white/85 px-4 py-3.5 text-[13px] font-semibold text-[#0A0A0A] backdrop-blur-sm transition-all hover:border-[#0B4DB8] hover:bg-[#F0F5FF] hover:text-[#0B4DB8] sm:px-6 sm:py-3 sm:text-[13.5px]"
                   >
                     Explore Services
                   </Link>
                 </div>
 
-                <div className="mt-7 flex flex-wrap items-center gap-x-4 gap-y-2 text-[12px] font-semibold tracking-[0.04em] text-[#475569]">
+                <div className="mt-6 flex flex-wrap items-center gap-x-4 gap-y-2 text-[11.5px] font-semibold tracking-[0.03em] text-[#475569] sm:mt-7 sm:text-[12px] sm:tracking-[0.04em]">
                   <span className="inline-flex items-center gap-2">
                     <span className="h-1.5 w-1.5 rounded-full bg-[#E63946]" />
                     App Development
@@ -96,7 +96,7 @@ export default function HomePage() {
             </div>
 
             {/* Right Framed Tagline */}
-            <div className="lg:col-span-5 lg:justify-self-end">
+            <div className="border-t border-black/10 pt-6 lg:col-span-5 lg:justify-self-end lg:border-t-0 lg:pt-0">
               <SwissReveal delay={180} className="max-w-[380px] lg:text-right">
                 <SwissRule className="mb-5 w-32 sm:mb-7 sm:w-44 lg:ml-auto" delay={240} />
                 <p className="font-[family-name:var(--font-plus-jakarta)] text-[26px] leading-[1.16] font-bold tracking-[-0.03em] text-[#0A0A0A] sm:text-[36px]">

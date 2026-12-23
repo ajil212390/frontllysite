@@ -161,15 +161,15 @@ export function AboutSection() {
               </div>
             </div>
 
-            <div className="mt-9 flex flex-wrap items-center gap-5">
+            <div className="mt-8 flex flex-col gap-3 sm:mt-9 sm:flex-row sm:flex-wrap sm:items-center sm:gap-5">
               <Link
                 href="/#contact"
-                className="inline-flex items-center gap-2 rounded-full bg-[#0B4DB8] px-7 py-3 text-[13.5px] font-semibold text-white transition-all hover:bg-[#093D94]"
+                className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-[#0B4DB8] px-7 py-3.5 text-[13.5px] font-semibold text-white transition-all hover:bg-[#093D94] sm:w-auto sm:py-3"
               >
                 Work With Us
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </Link>
-              <span className="inline-flex items-center gap-1.5 text-[13px] font-medium text-[#52525B]">
+              <span className="inline-flex items-center justify-center gap-1.5 text-[13px] font-medium text-[#52525B] sm:justify-start">
                 <MapPin className="h-3.5 w-3.5 text-[#E63946]" aria-hidden="true" />
                 Thrissur, Kerala
               </span>
@@ -286,21 +286,26 @@ export function AboutSection() {
           </div>
         </div>
 
-        {/* FULL-WIDTH METRICS BAND — Spacious Swiss Numbers */}
+        {/* FULL-WIDTH METRICS BAND — Compact 3-col on mobile, Spacious Swiss on desktop */}
         <div
-          className={`mt-16 grid gap-8 border-y border-black/10 py-10 transition-all delay-150 duration-700 ease-out sm:mt-20 sm:grid-cols-3 sm:py-12 ${
+          className={`mt-14 grid grid-cols-3 gap-3 border-y border-black/10 py-8 transition-all delay-150 duration-700 ease-out sm:mt-20 sm:gap-8 sm:py-12 ${
             inView ? "translate-y-0 opacity-100" : "translate-y-8 opacity-0"
           }`}
         >
           {METRICS.map((m) => (
-            <div key={m.label} className="sm:border-r sm:border-black/10 sm:pr-8 last:sm:border-r-0 last:sm:pr-0">
-              <p className="font-[family-name:var(--font-plus-jakarta)] text-[44px] leading-none font-light tracking-[-0.04em] text-[#0B4DB8] sm:text-[56px]">
+            <div
+              key={m.label}
+              className="border-r border-black/10 pr-2 last:border-r-0 last:pr-0 sm:pr-8"
+            >
+              <p className="font-[family-name:var(--font-plus-jakarta)] text-[28px] leading-none font-light tracking-[-0.04em] text-[#0B4DB8] sm:text-[56px]">
                 {m.value}
               </p>
-              <p className="mt-3 text-[15px] font-bold text-[#0A0A0A]">
+              <p className="mt-2 text-[11.5px] leading-tight font-bold text-[#0A0A0A] sm:mt-3 sm:text-[15px]">
                 {m.label}
               </p>
-              <p className="mt-1 text-[13.5px] text-[#64748B]">{m.detail}</p>
+              <p className="mt-1 hidden text-[13.5px] text-[#64748B] sm:block">
+                {m.detail}
+              </p>
             </div>
           ))}
         </div>

@@ -232,7 +232,7 @@ export function HomeContactBand() {
               inView ? "translate-y-0 opacity-100" : "translate-y-10 opacity-0"
             }`}
           >
-            <div className="relative overflow-hidden rounded-[20px] border border-black/10 bg-white p-5 shadow-[0_24px_54px_-32px_rgba(11,77,184,0.18)] sm:p-10">
+            <div className="relative overflow-hidden rounded-[20px] border border-black/10 bg-white p-6 shadow-[0_24px_54px_-32px_rgba(11,77,184,0.18)] sm:p-10">
               {/* Crisp Top Gradient Bar */}
               <div
                 aria-hidden="true"

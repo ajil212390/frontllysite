@@ -291,8 +291,29 @@ export function OurServicesShowcase() {
               — built to scale cleanly with your business.
             </p>
 
-            {/* Clean Selector Pills with Subtle Red Active Dot */}
-            <div className="mt-6 flex flex-wrap gap-2 sm:mt-8">
+            {/* Mobile-only native segmented control */}
+            <div className="mt-6 grid grid-cols-3 gap-1 rounded-full border border-black/8 bg-[#F1F5F9]/90 p-1 sm:hidden">
+              {SERVICES.map((svc, idx) => {
+                const isActive = idx === activeIndex;
+                return (
+                  <button
+                    key={svc.id}
+                    type="button"
+                    onClick={() => handleSelect(idx)}
+                    className={`cursor-pointer truncate rounded-full px-2 py-2.5 text-[12px] font-semibold transition-all duration-250 ${
+                      isActive
+                        ? "bg-[#0B4DB8] text-white shadow-[0_6px_14px_-6px_rgba(11,77,184,0.65)]"
+                        : "text-[#475569]"
+                    }`}
+                  >
+                    {svc.shortLabel}
+                  </button>
+                );
+              })}
+            </div>
+
+            {/* Desktop selector pills (unchanged) */}
+            <div className="mt-8 hidden flex-wrap gap-2 sm:flex">
               {SERVICES.map((svc, idx) => {
                 const isActive = idx === activeIndex;
                 return (
