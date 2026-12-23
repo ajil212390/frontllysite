@@ -6,6 +6,7 @@ import { Footer } from "@/components/layout/Footer";
 import { WhatsAppButton } from "@/components/layout/WhatsAppButton";
 import { GoogleAnalytics } from "@/components/layout/GoogleAnalytics";
 import { ScrollProgressBar } from "@/components/ui/ScrollProgressBar";
+import { PageLoader } from "@/components/ui/PageLoader";
 import { SITE_CONFIG } from "@/data/site";
 
 const plusJakarta = Urbanist({
@@ -82,6 +83,7 @@ export default function RootLayout({
           Skip to main content
         </a>
 
+        <PageLoader />
         <ScrollProgressBar />
         <Header />
 
