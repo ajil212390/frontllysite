@@ -1,0 +1,250 @@
+@import "tailwindcss";
+
+@theme {
+  --color-ink: #0A0A0A;
+  --color-charcoal: #262626;
+  --color-muted: #52525B;
+  --color-cyan-brand: #2FD4F4;
+  --color-cyan-deep: #16C4E6;
+  --color-gray-block: #E8E8EA;
+  --color-hairline: #0A0A0A;
+  --color-paper: #FFFFFF;
+
+  --font-heading: var(--font-plus-jakarta), ui-sans-serif, system-ui, sans-serif;
+  --font-body: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 76px;
+    background-color: #FFFFFF;
+    color: #0A0A0A;
+    overflow-x: hidden;
+  }
+
+  /* Sleek minimal scrollbar */
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: rgba(11, 77, 184, 0.24);
+    border-radius: 9999px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: rgba(11, 77, 184, 0.45);
+  }
+
+  body {
+    font-family: var(--font-body);
+    background-color: #FFFFFF;
+    color: #0A0A0A;
+    font-size: 16px;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-heading);
+    letter-spacing: -0.035em;
+  }
+
+  :focus-visible {
+    outline: 2px solid #2FD4F4;
+    outline-offset: 3px;
+  }
+
+  ::selection {
+    background-color: #2FD4F4;
+    color: #0A0A0A;
+  }
+}
+
+/* Signature cyan pill button matching the reference */
+.btn-cyan-pill {
+  background-color: #2FD4F4;
+  color: #0A0A0A;
+  font-weight: 600;
+  border-radius: 9999px;
+  transition: background-color 220ms ease,
+              transform 220ms cubic-bezier(0.22, 1, 0.36, 1),
+              box-shadow 220ms ease;
+}
+
+.btn-cyan-pill:hover {
+  background-color: #16C4E6;
+  transform: translateY(-1px);
+  box-shadow: 0 8px 24px -8px rgba(47, 212, 244, 0.65);
+}
+
+.btn-cyan-pill:active {
+  transform: translateY(0);
+}
+
+/* Legacy button utility aliases kept for sub-pages */
+.btn-primary,
+.btn-coral {
+  background-color: #2FD4F4;
+  color: #0A0A0A;
+  font-weight: 600;
+  border-radius: 9999px;
+  transition: background-color 220ms ease,
+              transform 220ms cubic-bezier(0.22, 1, 0.36, 1),
+              box-shadow 220ms ease;
+}
+
+.btn-primary:hover,
+.btn-coral:hover {
+  background-color: #16C4E6;
+  transform: translateY(-1px);
+  box-shadow: 0 8px 24px -8px rgba(47, 212, 244, 0.6);
+}
+
+/* Crisp Swiss architectural card framing */
+.swiss-frame {
+  border: 1px solid #0A0A0A;
+  background-color: #FFFFFF;
+}
+
+.card-bento,
+.card-surface {
+  background-color: #FFFFFF;
+  border: 1px solid #0A0A0A;
+  border-radius: 0px;
+  transition: transform 260ms cubic-bezier(0.22, 1, 0.36, 1),
+              box-shadow 260ms cubic-bezier(0.22, 1, 0.36, 1),
+              border-color 260ms ease;
+}
+
+.card-bento:hover,
+.card-surface:hover {
+  transform: translateY(-3px);
+  box-shadow: 6px 6px 0px 0px #2FD4F4;
+}
+
+.hero-aurora,
+.hero-gradient {
+  background-color: #0A0A0A;
+}
+
+.text-brand-gradient {
+  color: #2FD4F4;
+}
+
+.text-brand-gradient-dark {
+  color: #16C4E6;
+}
+
+/* Hairline draw animation */
+.swiss-rule {
+  height: 1.5px;
+  background-color: #0A0A0A;
+  transform-origin: left center;
+}
+
+@keyframes drawRule {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes arrowPulse {
+  0%, 100% {
+    transform: translateX(0);
+  }
+  50% {
+    transform: translateX(6px);
+  }
+}
+
+.reveal-hidden {
+  opacity: 0;
+  transform: translateY(20px);
+}
+
+.reveal-visible {
+  animation: fadeUp 620ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.rule-hidden {
+  transform: scaleX(0);
+}
+
+.rule-visible {
+  animation: drawRule 750ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.arrow-nudge {
+  transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.group:hover .arrow-nudge {
+  transform: translateX(6px);
+}
+
+.hero-arrow-idle {
+  animation: arrowPulse 2.6s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .btn-cyan-pill,
+  .btn-primary,
+  .btn-coral,
+  .card-bento,
+  .card-surface,
+  .arrow-nudge {
+    transition: none;
+  }
+
+  .reveal-hidden,
+  .reveal-visible {
+    animation: none;
+    opacity: 1;
+    transform: none;
+  }
+
+  .rule-hidden,
+  .rule-visible {
+    animation: none;
+    transform: scaleX(1);
+  }
+
+  .hero-arrow-idle {
+    animation: none;
+  }
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
