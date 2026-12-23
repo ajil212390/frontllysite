@@ -102,25 +102,22 @@ export function Header() {
               : "border-black/8 bg-white/78 shadow-[0_8px_28px_-14px_rgba(10,15,28,0.14)] backdrop-blur-lg"
           }`}
         >
-          {/* Left: Logo + crisp wordmark */}
+          {/* Left: Clean Company Logo (no duplicate text) */}
           <Link
             href="/"
             onClick={(e) => handleNavClick(e, "home")}
             aria-label={`${SITE_CONFIG.companyName} Home`}
-            className="group inline-flex shrink-0 items-center gap-2 focus-visible:outline-[#0B4DB8]"
+            className="group inline-flex shrink-0 items-center focus-visible:outline-[#0B4DB8]"
           >
-            <span className="relative block h-8 w-[40px] shrink-0 transition-transform duration-200 group-hover:scale-[1.04]">
+            <span className="relative block h-9 w-[50px] shrink-0 transition-transform duration-200 group-hover:scale-[1.04]">
               <Image
                 src="/images/logo/frontlly-header-logo.png"
                 alt="Frontlly Infotech"
                 fill
-                sizes="40px"
+                sizes="50px"
                 className="object-contain object-left"
                 priority
               />
-            </span>
-            <span className="font-[family-name:var(--font-plus-jakarta)] text-[15px] font-bold tracking-[-0.02em] text-[#0A0A0A]">
-              Frontlly
             </span>
           </Link>
 
@@ -149,12 +146,12 @@ export function Header() {
             })}
           </nav>
 
-          {/* Right: Single primary CTA + mobile menu toggle */}
+          {/* Right: Primary Contact Pill (mobile + desktop) & mobile menu toggle */}
           <div className="flex items-center gap-2">
             <Link
               href="/#contact"
               onClick={(e) => handleNavClick(e, "contact")}
-              className={`hidden rounded-full px-5 py-2 text-[13px] font-semibold text-white transition-all sm:inline-flex ${
+              className={`inline-flex rounded-full px-4 py-1.5 text-[12.5px] font-semibold text-white transition-all sm:px-5 sm:py-2 sm:text-[13px] ${
                 pathname === "/" && activeSection === "contact"
                   ? "bg-[#093D94] shadow-[0_6px_18px_-6px_rgba(11,77,184,0.8)]"
                   : "bg-[#0B4DB8] hover:bg-[#093D94]"

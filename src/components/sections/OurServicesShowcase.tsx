@@ -112,6 +112,67 @@ const SERVICES: ServiceItem[] = [
   },
 ];
 
+function MobileServiceCard({ service }: { service: ServiceItem }) {
+  return (
+    <div className="overflow-hidden rounded-[20px] border border-black/10 bg-white shadow-[0_18px_40px_-28px_rgba(11,77,184,0.22)]">
+      {/* Flat crisp top accent bar — no rounded-corner clipping */}
+      <div className={`h-[3px] w-full bg-gradient-to-r ${service.accentBar}`} />
+
+      <div className="p-5">
+        <div className="flex items-center justify-between gap-3">
+          <span className="inline-flex items-center gap-1.5 rounded-full bg-[#0B4DB8]/8 px-2.5 py-1 text-[10px] font-bold tracking-[0.14em] text-[#0B4DB8] uppercase">
+            <span
+              className="h-1.5 w-1.5 rounded-full"
+              style={{ backgroundColor: service.dotColor }}
+            />
+            {service.subtitle}
+          </span>
+          <span className="font-mono text-[12px] font-semibold text-[#94A3B8]">
+            {service.index}
+          </span>
+        </div>
+
+        <h3 className="mt-4 font-[family-name:var(--font-plus-jakarta)] text-[26px] leading-[1.08] font-bold tracking-[-0.03em] text-[#0A0A0A]">
+          {service.title}{" "}
+          <span className="font-light text-[#0B4DB8]">
+            {service.titleAccent}
+          </span>
+        </h3>
+
+        <p className="mt-2.5 text-[14px] leading-[1.65] text-[#475569]">
+          {service.tagline}
+        </p>
+
+        <ul className="mt-4 space-y-2 border-t border-black/6 pt-4">
+          {service.highlights.slice(0, 3).map((item) => (
+            <li
+              key={item}
+              className="flex items-start gap-2.5 text-[13px] leading-[1.5] text-[#1E293B]"
+            >
+              <span className="mt-0.5 inline-flex h-4 w-4 shrink-0 items-center justify-center rounded-full bg-[#0B4DB8]/10 text-[#0B4DB8]">
+                <Check className="h-2.5 w-2.5" aria-hidden="true" />
+              </span>
+              <span>{item}</span>
+            </li>
+          ))}
+        </ul>
+
+        <p className="mt-4 text-[11.5px] font-medium text-[#64748B]">
+          {service.stack.slice(0, 4).join("  ·  ")}
+        </p>
+
+        <Link
+          href="/#contact"
+          className="mt-4 inline-flex w-full items-center justify-center gap-2 rounded-full bg-[#0B4DB8] px-5 py-3 text-[13px] font-semibold text-white transition-colors hover:bg-[#093D94]"
+        >
+          Start {service.shortLabel} Project
+          <ArrowRight className="h-4 w-4" aria-hidden="true" />
+        </Link>
+      </div>
+    </div>
+  );
+}
+
 function ArchitecturalCard({
   service,
   isFront,
@@ -345,19 +406,13 @@ export function OurServicesShowcase() {
               inView ? "translate-y-0 opacity-100" : "translate-y-10 opacity-0"
             }`}
           >
-            {/* Mobile-only clean full-width card (no overflow clipping) */}
+            {/* Mobile-only dedicated clean service card */}
             <div
               className="sm:hidden"
               onTouchStart={() => setIsHovered(true)}
               onTouchEnd={() => setIsHovered(false)}
             >
-              <div className="mx-auto w-full max-w-[400px]">
-                <ArchitecturalCard
-                  service={SERVICES[activeIndex]}
-                  isFront
-                  tilt={{ x: 0, y: 0 }}
-                />
-              </div>
+              <MobileServiceCard service={SERVICES[activeIndex]} />
               <div className="mt-4 flex items-center justify-center gap-2">
                 {SERVICES.map((svc, idx) => (
                   <button
@@ -439,9 +494,9 @@ export function OurServicesShowcase() {
           </div>
         </div>
 
-        {/* BELOW TAB PANEL — Smooth Cross-Fade & Subtle Red-Blue Tab Underline */}
+        {/* BELOW TAB PANEL — Desktop/Tablet only (mobile card already shows full details) */}
         <div
-          className="mt-10 sm:mt-14"
+          className="mt-14 hidden sm:block"
           onMouseEnter={() => setIsHovered(true)}
           onMouseLeave={() => setIsHovered(false)}
         >
