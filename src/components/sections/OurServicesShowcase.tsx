@@ -114,7 +114,7 @@ const SERVICES: ServiceItem[] = [
 
 function MobileServiceCard({ service }: { service: ServiceItem }) {
   return (
-    <div className="overflow-hidden rounded-[20px] border border-black/10 bg-white shadow-[0_18px_40px_-28px_rgba(11,77,184,0.22)]">
+    <div className="w-full max-w-full min-w-0 overflow-hidden rounded-[20px] border border-black/10 bg-white shadow-[0_18px_40px_-28px_rgba(11,77,184,0.22)]">
       {/* Flat crisp top accent bar — no rounded-corner clipping */}
       <div className={`h-[3px] w-full bg-gradient-to-r ${service.accentBar}`} />
 
@@ -354,7 +354,7 @@ export function OurServicesShowcase() {
         <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-8">
           {/* LEFT */}
           <div
-            className={`transition-all duration-700 ease-out lg:col-span-5 ${
+            className={`min-w-0 transition-all duration-700 ease-out lg:col-span-5 ${
               inView ? "translate-y-0 opacity-100" : "translate-y-8 opacity-0"
             }`}
           >
@@ -433,14 +433,14 @@ export function OurServicesShowcase() {
 
           {/* RIGHT: Clean Single Card on Mobile, 3D Rotating Fanned Deck on Tablet/Desktop */}
           <div
-            className={`transition-all delay-150 duration-700 ease-out lg:col-span-7 ${
+            className={`min-w-0 transition-all delay-150 duration-700 ease-out lg:col-span-7 ${
               inView ? "translate-y-0 opacity-100" : "translate-y-10 opacity-0"
             }`}
           >
             {/* Mobile-only swipeable service card carousel */}
-            <div className="sm:hidden">
+            <div className="w-full max-w-full overflow-hidden sm:hidden">
               <div
-                className="overflow-hidden touch-pan-y"
+                className="w-full max-w-full overflow-hidden touch-pan-y"
                 onTouchStart={handleTouchStart}
                 onTouchMove={handleTouchMove}
                 onTouchEnd={handleTouchEnd}
