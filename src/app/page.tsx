@@ -66,7 +66,7 @@ export default function HomePage() {
                 <div className="mt-6 grid grid-cols-2 gap-2.5 sm:mt-7 sm:flex sm:flex-wrap sm:items-center sm:gap-3">
                   <Link
                     href="/#contact"
-                    className="inline-flex items-center justify-center gap-2 rounded-full bg-[#0B4DB8] px-4 py-3.5 text-[13px] font-semibold text-white shadow-[0_12px_26px_-10px_rgba(11,77,184,0.65)] transition-all hover:bg-[#093D94] sm:px-7 sm:py-3 sm:text-[13.5px]"
+                    className="inline-flex items-center justify-center gap-2 rounded-full bg-[#0B4DB8] px-4 py-3.5 text-[13px] font-semibold text-white transition-all hover:bg-[#093D94] sm:px-7 sm:py-3 sm:text-[13.5px]"
                   >
                     Start a Project
                   </Link>

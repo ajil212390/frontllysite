@@ -83,7 +83,6 @@
 .btn-cyan-pill:hover {
   background-color: #16C4E6;
   transform: translateY(-1px);
-  box-shadow: 0 8px 24px -8px rgba(47, 212, 244, 0.65);
 }
 
 .btn-cyan-pill:active {
@@ -106,7 +105,6 @@
 .btn-coral:hover {
   background-color: #16C4E6;
   transform: translateY(-1px);
-  box-shadow: 0 8px 24px -8px rgba(47, 212, 244, 0.6);
 }
 
 /* Crisp Swiss architectural card framing */

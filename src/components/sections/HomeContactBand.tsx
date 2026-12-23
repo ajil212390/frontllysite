@@ -254,7 +254,7 @@ export function HomeContactBand() {
                   <button
                     type="button"
                     onClick={() => setSubmittedMessage(null)}
-                    className="mt-8 inline-flex cursor-pointer items-center gap-2 rounded-full bg-[#0B4DB8] px-7 py-3 text-[13.5px] font-semibold text-white shadow-[0_10px_24px_-10px_rgba(11,77,184,0.65)] transition-all hover:bg-[#093D94]"
+                    className="mt-8 inline-flex cursor-pointer items-center gap-2 rounded-full bg-[#0B4DB8] px-7 py-3 text-[13.5px] font-semibold text-white transition-all hover:bg-[#093D94]"
                   >
                     Send Another Message
                   </button>

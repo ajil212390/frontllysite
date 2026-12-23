@@ -363,7 +363,7 @@ export function OurServicesShowcase() {
                     onClick={() => handleSelect(idx)}
                     className={`cursor-pointer truncate rounded-full px-2 py-2.5 text-[12px] font-semibold transition-all duration-250 ${
                       isActive
-                        ? "bg-[#0B4DB8] text-white shadow-[0_6px_14px_-6px_rgba(11,77,184,0.65)]"
+                        ? "bg-[#0B4DB8] text-white"
                         : "text-[#475569]"
                     }`}
                   >
@@ -384,7 +384,7 @@ export function OurServicesShowcase() {
                     onClick={() => handleSelect(idx)}
                     className={`inline-flex cursor-pointer items-center gap-2 rounded-full px-3.5 py-2 text-[12.5px] font-semibold transition-all duration-300 sm:px-4 sm:text-[13px] ${
                       isActive
-                        ? "bg-[#0B4DB8] text-white shadow-[0_8px_22px_-8px_rgba(11,77,184,0.65)]"
+                        ? "bg-[#0B4DB8] text-white"
                         : "border border-black/12 bg-white text-[#4A5568] hover:border-[#0B4DB8]/40 hover:text-[#0B4DB8]"
                     }`}
                   >
@@ -592,7 +592,7 @@ export function OurServicesShowcase() {
 
                 <Link
                   href="/#contact"
-                  className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-[#0B4DB8] px-7 py-3.5 text-[13.5px] font-semibold text-white shadow-[0_10px_24px_-10px_rgba(11,77,184,0.65)] transition-all hover:bg-[#093D94] sm:w-fit sm:py-3"
+                  className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-[#0B4DB8] px-7 py-3.5 text-[13.5px] font-semibold text-white transition-all hover:bg-[#093D94] sm:w-fit sm:py-3"
                 >
                   Start {current.shortLabel} Project
                   <ArrowRight className="h-4 w-4" aria-hidden="true" />

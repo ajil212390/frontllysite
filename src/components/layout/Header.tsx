@@ -153,7 +153,7 @@ export function Header() {
               onClick={(e) => handleNavClick(e, "contact")}
               className={`inline-flex rounded-full px-4 py-1.5 text-[12.5px] font-semibold text-white transition-all sm:px-5 sm:py-2 sm:text-[13px] ${
                 pathname === "/" && activeSection === "contact"
-                  ? "bg-[#093D94] shadow-[0_6px_18px_-6px_rgba(11,77,184,0.8)]"
+                  ? "bg-[#093D94]"
                   : "bg-[#0B4DB8] hover:bg-[#093D94]"
               }`}
             >
