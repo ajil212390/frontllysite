@@ -3,6 +3,7 @@ import Link from "next/link";
 import { buildPageMetadata } from "@/lib/seo";
 import { HeroTower } from "@/components/ui/HeroTower";
 import { SwissReveal, SwissRule } from "@/components/ui/SwissReveal";
+import { HeroTextReveal, ScrollReveal } from "@/components/ui/ScrollReveal";
 import { OurServicesShowcase } from "@/components/sections/OurServicesShowcase";
 import { AboutSection } from "@/components/sections/AboutSection";
 import { HomeContactBand } from "@/components/sections/HomeContactBand";
@@ -25,12 +26,14 @@ export default function HomePage() {
           <div className="grid items-center gap-8 sm:gap-10 lg:grid-cols-12 lg:gap-12">
             {/* Left Giant Headline + Coral Accent + Action Row */}
             <div className="lg:col-span-7">
-              <SwissReveal>
+              <HeroTextReveal delay={0.05} y={16}>
                 <span className="mb-3 inline-flex items-center gap-2 text-[10.5px] font-bold tracking-[0.2em] text-[#0B4DB8] uppercase sm:mb-4 sm:text-[11px]">
                   <span className="h-1.5 w-1.5 rounded-full bg-[#E63946]" />
                   Software Engineering Studio
                 </span>
+              </HeroTextReveal>
 
+              <HeroTextReveal delay={0.14} y={28}>
                 <h1 className="font-[family-name:var(--font-plus-jakarta)] text-[48px] leading-[0.98] tracking-[-0.035em] sm:text-[74px] lg:text-[92px]">
                   <span className="inline-flex items-baseline font-bold text-[#0A0A0A]">
                     <span className="sr-only">F</span>
@@ -50,9 +53,9 @@ export default function HomePage() {
                     Infotech
                   </span>
                 </h1>
-              </SwissReveal>
+              </HeroTextReveal>
 
-              <SwissReveal delay={140}>
+              <HeroTextReveal delay={0.28} y={20}>
                 <div className="mt-6 flex items-center gap-1.5">
                   <div className="h-[2.5px] w-12 bg-[#E63946]" />
                   <div className="h-[2.5px] w-6 bg-[#0B4DB8]/45" />
@@ -62,7 +65,9 @@ export default function HomePage() {
                   We build fast mobile apps, modern web platforms, and scalable
                   custom software designed around real business workflows.
                 </p>
+              </HeroTextReveal>
 
+              <HeroTextReveal delay={0.4} y={18}>
                 <div className="mt-6 grid grid-cols-2 gap-2.5 sm:mt-7 sm:flex sm:flex-wrap sm:items-center sm:gap-3">
                   <Link
                     href="/#contact"
@@ -92,7 +97,7 @@ export default function HomePage() {
                     Custom Software
                   </span>
                 </div>
-              </SwissReveal>
+              </HeroTextReveal>
             </div>
 
             {/* Right Framed Tagline */}
@@ -119,19 +124,25 @@ export default function HomePage() {
       </section>
 
       {/* 2. OUR SERVICES */}
-      <OurServicesShowcase />
+      <ScrollReveal y={26}>
+        <OurServicesShowcase />
+      </ScrollReveal>
 
       {/* Open gap revealing fixed architectural background */}
       <div aria-hidden="true" className="h-14 sm:h-24" />
 
       {/* 3. ABOUT */}
-      <AboutSection />
+      <ScrollReveal y={26} delay={0.05}>
+        <AboutSection />
+      </ScrollReveal>
 
       {/* Open gap revealing fixed architectural background */}
       <div aria-hidden="true" className="h-14 sm:h-24" />
 
       {/* 4. CONTACT */}
-      <HomeContactBand />
+      <ScrollReveal y={26} delay={0.05}>
+        <HomeContactBand />
+      </ScrollReveal>
 
       {/* Open gap revealing fixed architectural background */}
       <div aria-hidden="true" className="h-10 sm:h-16" />
