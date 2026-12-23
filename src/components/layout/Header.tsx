@@ -121,6 +121,27 @@ export function Header() {
             </span>
           </Link>
 
+          {/* Mobile-only centered live section indicator — fills the middle cleanly */}
+          {pathname === "/" && (
+            <button
+              type="button"
+              onClick={() => setMenuOpen((prev) => !prev)}
+              aria-label="Toggle navigation menu"
+              className="inline-flex items-center gap-1.5 rounded-full bg-black/[0.04] px-3 py-1 text-[12px] font-semibold tracking-tight text-[#334155] transition-colors md:hidden"
+            >
+              <span className="h-1.5 w-1.5 rounded-full bg-[#0B4DB8]" />
+              <span className="capitalize">
+                {activeSection === "services"
+                  ? "Services"
+                  : activeSection === "about"
+                    ? "About"
+                    : activeSection === "contact"
+                      ? "Contact"
+                      : "Home"}
+              </span>
+            </button>
+          )}
+
           {/* Center: Short clean links with active pill */}
           <nav
             aria-label="Primary Navigation"
