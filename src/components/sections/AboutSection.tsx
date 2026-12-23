@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { ArrowRight, ArrowUpRight, MapPin } from "lucide-react";
+import { ScrollReveal } from "@/components/ui/ScrollReveal";
 
 const PILLARS = [
   {
@@ -195,8 +196,8 @@ export function AboutSection() {
               {PROCESS_STEPS.map((item, idx) => {
                 const isActive = idx === activeStep;
                 return (
+                  <ScrollReveal key={item.step} delay={idx * 0.06} y={20}>
                   <button
-                    key={item.step}
                     type="button"
                     onClick={() => setActiveStep(idx)}
                     onMouseEnter={() => setActiveStep(idx)}
@@ -265,6 +266,7 @@ export function AboutSection() {
                       </div>
                     </div>
                   </button>
+                  </ScrollReveal>
                 );
               })}
             </div>
@@ -311,31 +313,26 @@ export function AboutSection() {
         </div>
 
         {/* BOTTOM ROW: Clean Flat Editorial Pillars */}
-        <div
-          className={`mt-12 grid gap-6 transition-all delay-200 duration-700 ease-out sm:mt-14 md:grid-cols-3 ${
-            inView ? "translate-y-0 opacity-100" : "translate-y-8 opacity-0"
-          }`}
-        >
-          {PILLARS.map((pillar) => (
-            <div
-              key={pillar.index}
-              className="group relative border-t-2 border-black/12 bg-white pt-6 transition-colors duration-300 hover:border-[#0B4DB8]"
-            >
-              <span
-                aria-hidden="true"
-                className="absolute -top-[2px] left-0 h-[2px] w-10 transition-all duration-300 group-hover:w-20"
-                style={{ backgroundColor: pillar.accent }}
-              />
-              <span className="font-mono text-[11px] font-bold tracking-[0.14em] text-[#64748B]">
-                {pillar.index}
-              </span>
-              <h3 className="mt-3 font-[family-name:var(--font-plus-jakarta)] text-[21px] font-bold tracking-[-0.025em] text-[#0A0A0A]">
-                {pillar.title}
-              </h3>
-              <p className="mt-2 text-[14.5px] leading-[1.7] text-[#475569]">
-                {pillar.description}
-              </p>
-            </div>
+        <div className="mt-12 grid gap-6 sm:mt-14 md:grid-cols-3">
+          {PILLARS.map((pillar, idx) => (
+            <ScrollReveal key={pillar.index} delay={idx * 0.08} y={24}>
+              <div className="group relative border-t-2 border-black/12 bg-white pt-6 transition-colors duration-300 hover:border-[#0B4DB8]">
+                <span
+                  aria-hidden="true"
+                  className="absolute -top-[2px] left-0 h-[2px] w-10 transition-all duration-300 group-hover:w-20"
+                  style={{ backgroundColor: pillar.accent }}
+                />
+                <span className="font-mono text-[11px] font-bold tracking-[0.14em] text-[#64748B]">
+                  {pillar.index}
+                </span>
+                <h3 className="mt-3 font-[family-name:var(--font-plus-jakarta)] text-[21px] font-bold tracking-[-0.025em] text-[#0A0A0A]">
+                  {pillar.title}
+                </h3>
+                <p className="mt-2 text-[14.5px] leading-[1.7] text-[#475569]">
+                  {pillar.description}
+                </p>
+              </div>
+            </ScrollReveal>
           ))}
         </div>
       </div>
