@@ -4,7 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
-import { Menu, X } from "lucide-react";
+import { ChevronRight, Menu, X } from "lucide-react";
 import { SITE_CONFIG } from "@/data/site";
 
 type SectionId = "home" | "services" | "about" | "contact";
@@ -177,14 +177,14 @@ export function Header() {
           </div>
         </div>
 
-        {/* Mobile Floating Glass Dropdown */}
+        {/* Mobile Floating Dropdown — clean hairline list, no duplicate Contact button */}
         {menuOpen && (
           <nav
             id="mobile-navigation"
             aria-label="Mobile Navigation"
-            className="mt-2 rounded-[24px] border border-black/10 bg-white/95 p-3 shadow-[0_20px_48px_-18px_rgba(11,77,184,0.25)] backdrop-blur-xl md:hidden"
+            className="mt-2 overflow-hidden rounded-[22px] border border-black/10 bg-white/96 shadow-[0_18px_40px_-20px_rgba(10,15,28,0.18)] backdrop-blur-xl md:hidden"
           >
-            <ul className="flex flex-col gap-1">
+            <ul className="divide-y divide-black/6 px-2 py-1">
               {HEADER_LINKS.map((item) => {
                 const isActive =
                   pathname === "/" && activeSection === item.sectionId;
@@ -193,29 +193,44 @@ export function Header() {
                     <Link
                       href={item.href}
                       onClick={(e) => handleNavClick(e, item.sectionId)}
-                      className={`flex items-center justify-between rounded-2xl px-4 py-2.5 text-[15px] transition-colors ${
+                      className={`flex items-center justify-between rounded-xl px-3.5 py-3.5 text-[15.5px] transition-colors ${
                         isActive
-                          ? "bg-[#0B4DB8]/10 font-semibold text-[#0B4DB8]"
-                          : "font-medium text-[#0A0A0A] hover:bg-black/4 hover:text-[#0B4DB8]"
+                          ? "font-semibold text-[#0B4DB8]"
+                          : "font-medium text-[#0A0A0A] hover:text-[#0B4DB8]"
                       }`}
                     >
-                      <span>{item.label}</span>
-                      {isActive && (
-                        <span className="h-1.5 w-1.5 rounded-full bg-[#0B4DB8]" />
-                      )}
+                      <span className="inline-flex items-center gap-2.5">
+                        <span
+                          className={`h-1.5 w-1.5 rounded-full transition-opacity ${
+                            isActive
+                              ? "bg-[#0B4DB8] opacity-100"
+                              : "bg-black/15 opacity-0"
+                          }`}
+                        />
+                        {item.label}
+                      </span>
+                      <ChevronRight
+                        className={`h-4 w-4 ${
+                          isActive ? "text-[#0B4DB8]" : "text-[#94A3B8]"
+                        }`}
+                        aria-hidden="true"
+                      />
                     </Link>
                   </li>
                 );
               })}
             </ul>
-            <div className="mt-2.5 border-t border-black/8 pt-2.5">
-              <Link
-                href="/#contact"
-                onClick={(e) => handleNavClick(e, "contact")}
-                className="inline-flex w-full items-center justify-center rounded-full bg-[#0B4DB8] px-6 py-2.5 text-sm font-semibold text-white transition-all hover:bg-[#093D94]"
+
+            <div className="flex items-center justify-between border-t border-black/8 bg-[#F8FAFC] px-5 py-3 text-[12px] text-[#64748B]">
+              <span className="font-medium text-[#334155]">
+                {SITE_CONFIG.address.short}
+              </span>
+              <a
+                href={`mailto:${SITE_CONFIG.email}`}
+                className="font-semibold text-[#0B4DB8]"
               >
-                Contact
-              </Link>
+                Email us
+              </a>
             </div>
           </nav>
         )}
